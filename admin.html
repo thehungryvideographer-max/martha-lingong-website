@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write — The Journal | Martha Mburli Lingong</title>
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="admin-header">
+  <div class="container admin-header-inner">
+    <a class="brand" href="/index.html" aria-label="Martha Mburli Lingong — home">
+      <span class="brand-mark" aria-hidden="true">ML</span>
+      <span class="brand-text"><span class="name">Martha Lingong</span><span class="role">Journal admin</span></span>
+    </a>
+    <nav class="admin-nav" aria-label="Admin navigation">
+      <a href="/blog.html">View Journal</a>
+      <a href="/index.html">Website</a>
+      <button type="button" id="logout-button" class="btn btn-outline btn-small">Log out</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="admin-intro">
+    <div class="container">
+      <span class="eyebrow">Private writing area</span>
+      <h1>Write an article</h1>
+      <p>Give it a title, write the body, choose whether to publish, then save. Only published articles appear on the public Journal.</p>
+    </div>
+  </section>
+
+  <section class="section-sm section-white">
+    <div class="container">
+      <form id="editor-form" novalidate>
+        <div class="admin-grid">
+          <div class="editor-panel">
+            <div class="field">
+              <label for="title">Article title <span class="required">*</span></label>
+              <input id="title" name="title" type="text" required maxlength="140" placeholder="e.g. Why Language Matters in Peacebuilding">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="slug">Web address (optional)</label>
+                <input id="slug" name="slug" type="text" placeholder="auto-generated from the title">
+                <small>Letters, numbers and hyphens only. Leave blank to generate automatically.</small>
+              </div>
+              <div class="field">
+                <label for="tags">Tags</label>
+                <input id="tags" name="tags" type="text" placeholder="Research, Peacebuilding">
+                <small>Separate tags with commas.</small>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="excerpt">Short summary (optional)</label>
+              <textarea id="excerpt" name="excerpt" rows="2" maxlength="240" placeholder="One or two sentences shown on the Journal page"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="body">Article body <span class="required">*</span></label>
+              <div class="toolbar" role="toolbar" aria-label="Formatting tools">
+                <button type="button" data-md="bold" title="Bold">B</button>
+                <button type="button" data-md="italic" title="Italic"><em>I</em></button>
+                <button type="button" data-md="heading" title="Heading">H2</button>
+                <button type="button" data-md="subheading" title="Subheading">H3</button>
+                <button type="button" data-md="link" title="Link">Link</button>
+                <button type="button" data-md="list" title="Bullet list">• List</button>
+                <button type="button" data-md="quote" title="Quote">❝</button>
+                <button type="button" data-md="line" title="Divider">—</button>
+              </div>
+              <textarea id="body" name="body" rows="16" required placeholder="Write here. Use # for a heading, **bold**, *italic*, [links](https://example.com), - for a list and > for a quote."></textarea>
+              <small>Formatting: <code># Heading</code>, <code>## Subheading</code>, <code>**bold**</code>, <code>*italic*</code>, <code>[text](url)</code>, <code>- list item</code>, <code>&gt; quote</code>.</small>
+            </div>
+
+            <div class="editor-actions">
+              <label class="published-toggle">
+                <input id="published" name="published" type="checkbox">
+                <span>Publish this article (make it visible on the Journal)</span>
+              </label>
+              <div class="btn-group">
+                <button class="btn btn-primary" type="submit" id="save-button">Save article</button>
+                <button class="btn btn-outline" type="button" id="reset-button">New article</button>
+              </div>
+              <p class="form-status" id="editor-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <aside class="preview-panel" aria-label="Article preview">
+            <div class="preview-heading"><span class="eyebrow">Live preview</span><span id="preview-state">Draft</span></div>
+            <div class="preview-content article-body" id="preview"><p style="color:var(--muted);">Your article will appear here as you write.</p></div>
+          </aside>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section-sm section-tint">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:1.5rem;">
+        <span class="eyebrow">Manage</span>
+        <h2 style="font-size:2rem;">Your articles</h2>
+      </div>
+      <div class="admin-toolbar">
+        <button class="btn btn-outline btn-small" type="button" id="refresh-button">Refresh list</button>
+        <span id="article-count" class="muted-small"></span>
+      </div>
+      <div id="article-list" class="article-list" aria-live="polite"><p>Loading articles…</p></div>
+    </div>
+  </section>
+
+  <section class="section-sm section-white">
+    <div class="container narrow">
+      <details class="password-panel">
+        <summary>Change password</summary>
+        <form id="password-form" novalidate>
+          <div class="field">
+            <label for="current-password">Current password</label>
+            <input id="current-password" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input id="new-password" type="password" autocomplete="new-password" required minlength="8">
+            </div>
+            <div class="field">
+              <label for="confirm-password">Confirm new password</label>
+              <input id="confirm-password" type="password" autocomplete="new-password" required minlength="8">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-small" type="submit">Change password</button>
+          <p class="form-status" id="password-status" role="status" aria-live="polite"></p>
+          <p class="form-note">Changing your password signs you out here. You will need to log in again.</p>
+        </form>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/js/admin.js"></script>
+</body>
+</html>

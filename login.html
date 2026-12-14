@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in — The Journal | Martha Mburli Lingong</title>
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body">
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main" class="login-page">
+  <div class="login-card">
+    <a class="brand" href="/index.html" aria-label="Martha Mburli Lingong — home">
+      <span class="brand-mark" aria-hidden="true">ML</span>
+      <span class="brand-text"><span class="name">Martha Lingong</span><span class="role">The Journal</span></span>
+    </a>
+    <h1>Write your journal</h1>
+    <p class="login-intro">Sign in to write, edit and publish articles.</p>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-row">
+          <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+          <button class="show-btn" type="button" id="show-password" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <button class="btn btn-primary login-submit" type="submit">Log in</button>
+      <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="login-footer"><a href="/blog.html">← Back to the Journal</a> · <a href="/index.html">Main website</a></p>
+  </div>
+</main>
+<script src="/assets/js/login.js"></script>
+</body>
+</html>

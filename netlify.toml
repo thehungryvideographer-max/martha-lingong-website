@@ -1,0 +1,19 @@
+[build]
+  command = "node build.js"
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Blog API calls from the login/admin pages go to the Netlify Function.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/blog-api/:splat"
+  status = 200
+
+# Pretty login address.
+[[redirects]]
+  from = "/login"
+  to = "/login.html"
+  status = 200

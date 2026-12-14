@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600" fill="none">
+  <rect width="480" height="600" fill="#0d3b2e"/>
+  <circle cx="240" cy="250" r="170" fill="#155743"/>
+  <circle cx="240" cy="250" r="170" stroke="#c9a227" stroke-width="3"/>
+  <path d="M240 150c55 0 88 38 88 92 0 60-40 108-88 108s-88-48-88-108c0-54 33-92 88-92z" fill="#e8d08a"/>
+  <path d="M120 520c0-78 54-126 120-126s120 48 120 126v80H120v-80z" fill="#c9a227"/>
+  <text x="240" y="285" text-anchor="middle" font-family="Georgia,serif" font-size="70" fill="#0d3b2e" font-weight="bold">ML</text>
+  <text x="240" y="566" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#0d3b2e" letter-spacing="6">MARTHA LINGONG</text>
+</svg>
