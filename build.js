@@ -82,6 +82,30 @@ function feedXml(posts) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>The Journal — Martha Mburli Lingong</title><link>${SITE_URL}/blog.html</link><description>Reflections by Martha Mburli Lingong.</description>\n${items}\n</channel></rss>`;
 }
 
+function sitemapXml(posts) {
+  const publicPages = ["/", "/about.html", "/research.html", "/activism.html", "/media.html", "/blog.html", "/contact.html"];
+  const entries = [
+    ...publicPages.map((p) => `  <url><loc>${escape(SITE_URL + p)}</loc></url>`),
+    ...posts.map((p) => `  <url><loc>${escape(`${SITE_URL}/blog/${encodeURIComponent(p.slug)}/`)}</loc><lastmod>${escape(String(p.date).slice(0, 10))}</lastmod></url>`)
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join("\n")}\n</urlset>`;
+}
+
+function robotsTxt() {
+  return [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /admin.html",
+    "Disallow: /login",
+    "Disallow: /login.html",
+    "Disallow: /api/",
+    "Disallow: /.netlify/",
+    "",
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
+    ""
+  ].join("\n");
+}
+
 function write(rel, content) {
   const target = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -98,6 +122,8 @@ if (fs.existsSync(path.join(ROOT, "assets")))
 const posts = collectPosts();
 write("blog.html", blogListPage(posts));
 write("feed.xml", feedXml(posts));
+write("sitemap.xml", sitemapXml(posts));
+write("robots.txt", robotsTxt());
 for (const post of posts) write(`blog/${post.slug}/index.html`, articlePage(post));
 
 console.log(`Built ${posts.length} article(s) into public/ — run Netlify with publish directory "public".`);
