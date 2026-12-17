@@ -119,7 +119,7 @@ ${head}
 <footer class="site-footer"><div class="container">
 <div class="footer-grid"><div><h3>Martha Mburli Lingong</h3><p>Scholar, educator and advocate for peace — using language and education as tools of transformation.</p></div>
 <div><h3>Explore</h3><ul class="footer-list"><li><a href="/about.html">About</a></li><li><a href="/research.html">Research</a></li><li><a href="/activism.html">Activism</a></li><li><a href="/media.html">Media &amp; Speaking</a></li><li><a href="/blog.html">Journal</a></li></ul></div>
-<div><h3>Connect</h3><ul class="footer-list"><li><a href="mailto:M.Lingong@derby.ac.uk">M.Lingong@derby.ac.uk</a></li><li><a href="https://www.derby.ac.uk/staff/martha-mburli-lingong/" target="_blank" rel="noopener">University of Derby profile</a></li><li><a href="https://orcid.org/0009000718158980" target="_blank" rel="noopener">ORCID</a></li><li><a href="https://www.linkedin.com/in/martha-lingong-1b158519a" target="_blank" rel="noopener">LinkedIn</a></li></ul></div></div>
+<div><h3>Connect</h3><ul class="footer-list"><li><a href="mailto:lingongmartha@gmail.com">lingongmartha@gmail.com</a></li><li><a href="https://www.derby.ac.uk/staff/martha-mburli-lingong/" target="_blank" rel="noopener">University of Derby profile</a></li><li><a href="https://orcid.org/0009000718158980" target="_blank" rel="noopener">ORCID</a></li><li><a href="https://www.linkedin.com/in/martha-lingong-1b158519a" target="_blank" rel="noopener">LinkedIn</a></li></ul></div></div>
 <div class="footer-bottom"><span>&copy; ${new Date().getFullYear()} Martha Mburli Lingong. All rights reserved.</span><span>Derby, United Kingdom</span></div>
 </div></footer>
 <script src="/assets/js/main.js"></script>
